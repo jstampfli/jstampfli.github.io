@@ -1,0 +1,27 @@
+{
+  "brand": "SMHGL",
+  "hubUrl": "https://jstampfli.github.io/",
+  "githubUrl": "https://github.com/jstampfli",
+  "apifyUrl": "https://apify.com/smhgl",
+  "supportEmail": "jordanstampfli@gmail.com",
+  "googleSiteVerification": "LRG26x5ZZD-yGsJe_ZC1urZD1VvMv4bTo_1xNkigrCM",
+  "colors": {
+    "bg": "#ffffff",
+    "surface": "#f7f8f9",
+    "border": "#dcdfe4",
+    "text": "#172b4d",
+    "subtle": "#44546f",
+    "primary": "#0c66e4",
+    "primaryHover": "#0055cc",
+    "primarySoft": "#e9f2ff",
+    "greenBg": "#dcfff1",
+    "greenText": "#1f845a",
+    "logoNavy": "#0b1426"
+  },
+  "assets": {
+    "source": "smhgl-logo-source.jpg",
+    "avatar512": "smhgl-logo-512.png",
+    "partner144": "smhgl-logo-144.png",
+    "favicon64": "favicon.png"
+  }
+}

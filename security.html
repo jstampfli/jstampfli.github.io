@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Security Architecture — SMHGL</title>
+  <meta name="description" content="Security practices, zero-egress Forge isolation, zero-proxy Apify architecture, and vulnerability reporting for SMHGL software." />
+  <meta name="google-site-verification" content="LRG26x5ZZD-yGsJe_ZC1urZD1VvMv4bTo_1xNkigrCM" />
+  <link rel="canonical" href="https://jstampfli.github.io/security.html" />
+  <link rel="icon" type="image/png" href="assets/brand/favicon.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="./">
+        <img class="brand-logo" src="assets/brand/smhgl-logo-144.png" alt="SMHGL logo" width="30" height="30" />
+        <span>SMHGL</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="./#atlassian">Atlassian Apps</a>
+        <a href="./#apify">Apify Actors</a>
+        <a href="./#shopify">Shopify Apps</a>
+        <a href="security.html">Security</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="support.html">Support</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container prose">
+    <h1>Security Architecture</h1>
+    <p><em>Last updated: December 20, 2026</em></p>
+
+    <h2>Zero-Egress Atlassian Forge Design</h2>
+    <ul>
+      <li>All Jira and Confluence apps declare zero external egress permissions and use strict least-privilege OAuth scopes.</li>
+      <li>User-scoped API requests are enforced over elevated app-level calls wherever supported.</li>
+      <li>CSV exports neutralize formula injection vectors and HTML views enforce strict CSP compliance.</li>
+    </ul>
+
+    <h2>Zero-Proxy Apify Actor Design</h2>
+    <ul>
+      <li>Actors run inside isolated per-run containers built from official <code>apify/actor-node:22</code> base images.</li>
+      <li>No residential proxies, no credential harvesting, no CAPTCHA bypasses, and no authenticated private scraping.</li>
+      <li>All inputs and outputs are strictly schema-validated (Zod + JSON Schema) with strict timeout aborts and bounded retries.</li>
+    </ul>
+
+    <h2>Shopify App Security</h2>
+    <ul>
+      <li>Constant-time HMAC webhook verification, HS256 App Bridge session JWT verification, and AES-256-GCM encryption for stored tokens.</li>
+      <li>Expiring offline OAuth tokens with automatic refresh rotation and idempotent ledger operations.</li>
+    </ul>
+
+    <h2>Responsible Disclosure</h2>
+    <p>Report security vulnerabilities directly to <a href="mailto:jordanstampfli@gmail.com">jordanstampfli@gmail.com</a> with reproduction details. We acknowledge valid reports within 2 business days.</p>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© 2026 SMHGL.</span>
+      <div class="footer-links">
+        <a href="./">Home</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="support.html">Support</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
